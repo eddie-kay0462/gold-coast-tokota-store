@@ -43,9 +43,14 @@ export function useApiFetch() {
     if (method !== 'GET' || !isCacheableApiPath(path)) return direct<T>(path, options)
 
     // Handled inside this server process, not over the network.
+    // `Accept` is required: without it Nuxt answers an API error by rendering
+    // the HTML error page, whose plugins fetch through here again, forever.
     return $fetch<T>(`${API_CACHE_PREFIX}${path}`, {
       ...options,
-      headers: ip ? { 'X-Forwarded-For': ip } : {},
+      headers: {
+        Accept: 'application/json',
+        ...(ip ? { 'X-Forwarded-For': ip } : {}),
+      },
     })
   }) as unknown as typeof direct
 }
