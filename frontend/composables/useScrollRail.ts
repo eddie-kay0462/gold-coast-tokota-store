@@ -5,7 +5,7 @@
  * degrade to a plain scrollable row if JS never runs.
  *
  * Paging is measured from the *slides*, not from the container width. Slide
- * widths differ per breakpoint (`w-[70%] sm:w-[45%] lg:w-[calc(25%-…)]`) and
+ * widths differ per breakpoint (70%, then 45%, then a quarter less the gap) and
  * only tile the container exactly at `lg`; scrolling by one container width
  * elsewhere landed mid-slide, snap re-snapped somewhere else, and the page
  * indicator lit a page the user had never scrolled to.
